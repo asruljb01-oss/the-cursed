@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE CURSED</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:red;font-family:Arial}
+#opening{
+position:fixed;inset:0;background:#050000;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;z-index:2
+}
+h1{font-size:32px;text-shadow:0 0 15px red}
+p{color:white;margin-top:15px}
+button{background:darkred;color:white;
+border:1px solid red;padding:18px 30px;
+margin-top:30px;font-size:18px}
+video{position:fixed;inset:0;width:100%;
+height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<div id="opening">
+<h1>☠ THE CURSED ☠</h1>
+<p>YOU HAVE BEEN WARNED</p>
+<button onclick="start()">DON'T OPEN</button>
+</div>
+<video id="scare" loop playsinline>
+<source src="166978.mp4" type="video/mp4">
+</video>
+<script>
+async function start(){
+const v=document.getElementById("scare");
+v.muted=false;
+v.volume=1;
+try{
+await v.play();
+document.getElementById("opening").remove();
+if(document.documentElement.requestFullscreen){
+await document.documentElement.requestFullscreen();
+}
+}catch(e){
+alert("Gagal memutar video. Coba lagi.");
+}
+}
+</script>
+</body>
+</html>
