@@ -3,50 +3,136 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THE CURSED</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE CURSED ☠</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:red;font-family:Arial}
-#opening{
-position:fixed;inset:0;background:#050000;
-display:flex;flex-direction:column;
-align-items:center;justify-content:center;
-text-align:center;z-index:2
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-h1{font-size:32px;text-shadow:0 0 15px red}
-p{color:white;margin-top:15px}
-button{background:darkred;color:white;
-border:1px solid red;padding:18px 30px;
-margin-top:30px;font-size:18px}
-video{position:fixed;inset:0;width:100%;
-height:100%;object-fit:cover}
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: radial-gradient(circle, #250000, #000 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: red;
+  font-size: 35px;
+  text-shadow: 0 0 10px red, 0 0 30px red;
+  animation: pulse 1s infinite;
+}
+
+.warning {
+  color: #aaa;
+  margin-top: 20px;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+button {
+  background: #800000;
+  border: 1px solid red;
+  color: white;
+  padding: 18px 35px;
+  margin-top: 40px;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 0 20px red;
+}
+
+#scare {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: black;
+  display: none;
+}
+
+#glitch {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,0,0,0.04);
+  animation: flicker .15s infinite;
+  display: none;
+}
+
+@keyframes pulse {
+  50% { opacity: .5; }
+}
+
+@keyframes flicker {
+  0%,100% { opacity: 0; }
+  50% { opacity: 1; }
+}
 </style>
 </head>
+
 <body>
+
 <div id="opening">
-<h1>☠ THE CURSED ☠</h1>
-<p>YOU HAVE BEEN WARNED</p>
-<button onclick="start()">DON'T OPEN</button>
+  <h1>☠ THE CURSED ☠</h1>
+  <div class="warning">
+    YOU HAVE BEEN WARNED
+  </div>
+  <button onclick="startHorror()">
+    DON'T OPEN THIS WEBSITE
+  </button>
+  <p style="color:#555;font-size:10px;margin-top:25px">
+    HEADPHONES RECOMMENDED
+  </p>
 </div>
-<video id="scare" loop playsinline>
-<source src="166978.mp4" type="video/mp4">
+
+<video id="scare" loop playsinline preload="auto">
+  <source src="lv_0_20261218141334.mp4" type="video/mp4">
 </video>
+
+<div id="glitch"></div>
+
 <script>
-async function start(){
-const v=document.getElementById("scare");
-v.muted=false;
-v.volume=1;
-try{
-await v.play();
-document.getElementById("opening").remove();
-if(document.documentElement.requestFullscreen){
-await document.documentElement.requestFullscreen();
-}
-}catch(e){
-alert("Gagal memutar video. Coba lagi.");
-}
+async function startHorror() {
+  const video = document.getElementById("scare");
+
+  video.style.display = "block";
+  video.muted = false;
+  video.volume = 1;
+
+  try {
+    await video.play();
+
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("glitch").style.display = "block";
+
+    if (document.documentElement.requestFullscreen) {
+      try {
+        await document.documentElement.requestFullscreen();
+      } catch(e) {}
+    }
+  } catch(error) {
+    video.style.display = "none";
+    alert("Video gagal diputar. Coba tekan tombol lagi.");
+  }
 }
 </script>
+
 </body>
 </html>
